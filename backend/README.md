@@ -55,3 +55,26 @@ PORT=5000
 NODE_ENV=development
 FRONTEND_URL=http://localhost:5173
 ```
+
+## Deploy Backend To Render
+
+This repository includes a Render Blueprint file at `../render.yaml` with the backend service config.
+
+1. Push the repo to GitHub.
+2. In Render, click `New +` -> `Blueprint`.
+3. Select your GitHub repo and deploy.
+4. In Render service env vars, set:
+   - `MONGODB_URI` (MongoDB Atlas connection string)
+   - `JWT_SECRET` (long random secret)
+   - `FRONTEND_URL` (your frontend URL, comma-separated if multiple)
+5. Confirm health check passes at `/api/health`.
+
+Manual service settings (if not using Blueprint):
+- Runtime: `Node`
+- Root Directory: `backend`
+- Build Command: `npm install`
+- Start Command: `npm start`
+
+Notes:
+- Render injects `PORT` automatically.
+- Use MongoDB Atlas for production database hosting.
