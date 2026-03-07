@@ -25,11 +25,15 @@ app.use(cors({
     }
     
     // In production, check against allowed origins
-    const allowedOrigins = process.env.FRONTEND_URL?.split(',') || ['http://localhost:5173'];
+    const allowedOrigins = (process.env.FRONTEND_URL?.split(',') || ['http://localhost:5173'])
+      .map(url => url.trim()); // Remove any whitespace
+    
     if (allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
     
+    console.log(`CORS rejected origin: ${origin}`);
+    console.log(`Allowed origins: ${allowedOrigins.join(', ')}`);
     callback(new Error('Not allowed by CORS'));
   },
   credentials: true,
