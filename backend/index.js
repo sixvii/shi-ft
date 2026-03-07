@@ -26,11 +26,7 @@ app.use(cors({
     
     // In production, check against allowed origins.
     // Keep a safe default set so deployments still work if env vars are missing.
-    const defaultOrigins = [
-      'http://localhost:5173',
-      'https://shi-ft.web.app',
-      'https://shi-ft.firebaseapp.com',
-    ];
+    const defaultOrigins = ['http://localhost:5173'];
 
     const envOrigins = (process.env.FRONTEND_URL || '')
       .split(',')
