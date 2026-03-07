@@ -24,11 +24,23 @@ app.use(cors({
       return callback(null, true);
     }
     
-    // In production, check against allowed origins
-    const allowedOrigins = (process.env.FRONTEND_URL?.split(',') || ['http://localhost:5173'])
-      .map(url => url.trim()); // Remove any whitespace
-    
-    if (allowedOrigins.includes(origin)) {
+    // In production, check against allowed origins.
+    // Keep a safe default set so deployments still work if env vars are missing.
+    const defaultOrigins = [
+      'http://localhost:5173',
+      'https://shi-ft.web.app',
+      'https://shi-ft.firebaseapp.com',
+    ];
+
+    const envOrigins = (process.env.FRONTEND_URL || '')
+      .split(',')
+      .map((url) => url.trim())
+      .filter(Boolean);
+
+    const normalizeOrigin = (url) => url.replace(/\/$/, '');
+    const allowedOrigins = [...new Set([...defaultOrigins, ...envOrigins].map(normalizeOrigin))];
+
+    if (allowedOrigins.includes(normalizeOrigin(origin))) {
       return callback(null, true);
     }
     
