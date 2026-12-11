@@ -26,7 +26,7 @@ app.use(cors({
     
     // In production, check against allowed origins.
     // Keep a safe default set so deployments still work if env vars are missing.
-    const defaultOrigins = ['http://localhost:5173'];
+    const defaultOrigins = ['http://localhost:5173', 'https://shift-appp.web.app'];
 
     const envOrigins = (process.env.FRONTEND_URL || '')
       .split(',')
