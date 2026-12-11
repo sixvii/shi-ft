@@ -36,6 +36,13 @@ const handleResponse = async (response: Response) => {
 };
 
 export const authAPI = {
+  warmup: async (): Promise<void> => {
+    const response = await fetch(`${API_BASE_URL}/health`, { cache: 'no-store' });
+    if (!response.ok) {
+      throw new Error(`Backend health check failed (${response.status})`);
+    }
+  },
+
   signup: async (username: string, email: string, password: string): Promise<AuthResponse> => {
     const response = await fetch(`${API_BASE_URL}/auth/signup`, {
       method: 'POST',

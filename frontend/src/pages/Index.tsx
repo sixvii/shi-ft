@@ -31,14 +31,16 @@ interface ShiftRow {
 const Dashboard = () => {
   const navigate = useNavigate();
   const { user, token } = useAuth();
-  useShiftNotifications();
   const [showAddShift, setShowAddShift] = useState(false);
   const [rawShifts, setRawShifts] = useState<any[]>([]);
+  const [shiftsLoaded, setShiftsLoaded] = useState(false);
   const [expenses, setExpenses] = useState<{ category: string; amount: number; date: string }[]>([]);
   const [stats, setStats] = useState({
     totalEarnings: 0, avgHourlyRate: 0, tips: 0, wage: 0, premiums: 0,
     netEstimated: 0, netPercentage: 77, todayShiftTime: "--:--", todayForecast: 0,
   });
+
+  useShiftNotifications(shiftsLoaded ? rawShifts : null);
 
   const calcHours = (startTime: Date, endTime: Date) => {
     return (endTime.getTime() - startTime.getTime()) / (1000 * 60 * 60);
@@ -54,6 +56,7 @@ const Dashboard = () => {
       ]);
 
       setRawShifts(shifts || []);
+      setShiftsLoaded(true);
       setExpenses(expensesData || []);
 
       if (shifts.length > 0) {
@@ -180,7 +183,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <LiveShiftTimer />
+        <LiveShiftTimer shifts={rawShifts} />
 
         <EarningsSummaryCard totalEarnings={stats.totalEarnings} avgHourlyRate={stats.avgHourlyRate} tips={stats.tips} wage={stats.wage} premiums={stats.premiums} netEstimated={stats.netEstimated} netPercentage={stats.netPercentage} />
 

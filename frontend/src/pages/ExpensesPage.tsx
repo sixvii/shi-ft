@@ -8,6 +8,7 @@ import GlassCard from "@/components/GlassCard";
 
 interface Expense {
   id: string;
+  _id?: string;
   category: string;
   amount: number;
   description: string | null;

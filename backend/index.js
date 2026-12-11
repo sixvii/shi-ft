@@ -48,9 +48,6 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// Connect to database
-connectDB();
-
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/shifts', shiftRoutes);
@@ -75,6 +72,11 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+const startServer = async () => {
+  await connectDB();
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+};
+
+startServer();

@@ -66,8 +66,10 @@ This repository includes a Render Blueprint file at `../render.yaml` with the ba
 4. In Render service env vars, set:
    - `MONGODB_URI` (MongoDB Atlas connection string)
    - `JWT_SECRET` (long random secret)
-   - `FRONTEND_URL` (your frontend URL, comma-separated if multiple)
+   - `FRONTEND_URL` (frontend origin only, e.g. `https://your-frontend.example`, comma-separated if multiple)
 5. Confirm health check passes at `/api/health`.
+
+The frontend must also be configured with `VITE_API_URL=https://your-backend.onrender.com/api` in its hosting provider's build environment, then rebuilt and redeployed. The backend's `FRONTEND_URL` must match the frontend's origin.
 
 Manual service settings (if not using Blueprint):
 - Runtime: `Node`

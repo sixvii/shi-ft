@@ -12,14 +12,6 @@ export const signup = async (req, res) => {
       return res.status(400).json({ error: 'Missing required fields' });
     }
 
-    // Check if user exists
-    const existingUser = await User.findOne({
-      $or: [{ email }, { username }],
-    });
-    if (existingUser) {
-      return res.status(409).json({ error: 'User already exists' });
-    }
-
     // Create new user
     const user = new User({
       username,
@@ -51,6 +43,9 @@ export const signup = async (req, res) => {
     });
   } catch (error) {
     console.error('Signup error:', error);
+    if (error.code === 11000) {
+      return res.status(409).json({ error: 'User already exists' });
+    }
     res.status(500).json({ error: 'Failed to create user' });
   }
 };

@@ -11,6 +11,7 @@ import AddShiftDialog from "@/components/AddShiftDialog";
 
 interface ShiftWithJob {
   id: string;
+  _id?: string;
   title: string;
   startTime: string;
   endTime: string;

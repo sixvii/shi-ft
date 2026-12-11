@@ -42,23 +42,20 @@ const AddShiftDialog = ({ open, onClose, onAdded, selectedDate }: AddShiftDialog
   }, [selectedDate]);
 
   useEffect(() => {
-    if (user && token) {
-      jobsAPI.getAll(token).then((data) => {
-        setJobs(data);
-        if (data.length > 0 && !jobId) {
-          setJobId(data[0]._id);
-          setTitle(data[0].name);
-          setHourlyRate(String(data[0].hourlyRate));
-        }
-      }).catch((err) => {
+    if (open && user && token) {
+      jobsAPI.getAll(token).then(setJobs).catch((err) => {
         console.error('Failed to fetch jobs:', err);
-        console.error('User:', user);
-        console.error('Token:', token?.slice(0, 20) + '...');
       });
-    } else {
-      console.warn('Cannot fetch jobs - user or token missing', { user, token });
     }
-  }, [user, token]);
+  }, [open, user, token]);
+
+  useEffect(() => {
+    if (jobs.length === 0 || jobId) return;
+
+    setJobId(jobs[0]._id);
+    setTitle(jobs[0].name);
+    setHourlyRate(String(jobs[0].hourly_rate));
+  }, [jobs, jobId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -1,10 +1,9 @@
 import { useEffect, useRef, useCallback } from "react";
-import { shiftsAPI } from "@/services/api";
 import { useAuth } from "@/lib/auth-context";
 
 const REMINDER_MINUTES_BEFORE = 15;
 
-const useShiftNotifications = () => {
+const useShiftNotifications = (shifts: any[] | null) => {
   const { user } = useAuth();
   const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
@@ -17,23 +16,19 @@ const useShiftNotifications = () => {
   }, []);
 
   const scheduleNotifications = useCallback(async () => {
-    if (!user) return;
-    const hasPermission = await requestPermission();
-    if (!hasPermission) return;
+    if (!user || !shifts) return;
 
-    // Clear previous timeouts
     timeoutsRef.current.forEach(clearTimeout);
     timeoutsRef.current = [];
 
-    const token = localStorage.getItem("auth_token");
-    if (!token) return;
+    const hasPermission = await requestPermission();
+    if (!hasPermission) return;
 
     try {
       const today = new Date().toISOString().split("T")[0];
-      const shifts = await shiftsAPI.getAll(token);
-      
+
       // Filter shifts for today
-      const todayShifts = shifts.filter((shift: any) => {
+      const todayShifts = shifts.filter((shift) => {
         const shiftDate = new Date(shift.startTime).toISOString().split("T")[0];
         return shiftDate === today;
       });
@@ -61,7 +56,7 @@ const useShiftNotifications = () => {
     } catch (error) {
       console.error("Failed to schedule notifications:", error);
     }
-  }, [user, requestPermission]);
+  }, [user, shifts, requestPermission]);
 
   useEffect(() => {
     scheduleNotifications();

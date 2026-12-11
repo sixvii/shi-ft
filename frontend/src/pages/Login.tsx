@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { useToast } from "@/hooks/use-toast";
@@ -13,6 +13,12 @@ const Login = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { signIn } = useAuth();
+
+  useEffect(() => {
+    authAPI.warmup().catch((error) => {
+      console.warn("Backend warm-up failed:", error);
+    });
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
